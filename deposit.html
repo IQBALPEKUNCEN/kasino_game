@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isi Dana</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h2>💰 Isi Dana</h2>
+
+    <form id="depositForm">
+        <label>Nominal Deposit (Rp):</label><br>
+        <input type="number" id="amount" placeholder="Masukkan jumlah" required><br><br>
+
+        <button type="submit">Isi Dana</button>
+        <p><a href="index.html">⬅ Kembali ke Game</a></p>
+    </form>
+
+    <h3 id="saldoSekarang"></h3>
+
+    <script>
+        // ambil saldo user
+        let saldo = parseInt(localStorage.getItem("saldo")) || 50000; // default Rp 50.000
+
+        document.getElementById("saldoSekarang").innerText = "Saldo saat ini: Rp " + saldo.toLocaleString();
+
+        document.getElementById("depositForm").addEventListener("submit", e => {
+            e.preventDefault();
+            let amount = parseInt(document.getElementById("amount").value);
+
+            if (amount <= 0 || isNaN(amount)) {
+                alert("Nominal tidak valid!");
+                return;
+            }
+
+            saldo += amount;
+            localStorage.setItem("saldo", saldo);
+            document.getElementById("saldoSekarang").innerText = "Saldo saat ini: Rp " + saldo.toLocaleString();
+            alert("Isi dana berhasil! Saldo Anda sekarang Rp " + saldo.toLocaleString());
+        });
+    </script>
+</body>
+
+</html>

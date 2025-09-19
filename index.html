@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎰 Slot Machine Modern</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>🎰 SLOT MACHINE</h1>
+
+    <div class="slot">
+        <div id="s1">❓</div>
+        <div id="s2">❓</div>
+        <div id="s3">❓</div>
+    </div>
+
+    <div class="controls">
+        <button onclick="putar()">🎰 PUTAR</button>
+        <button id="musicBtn" onclick="toggleMusic()">🔊 MUSIK</button>
+        <button onclick="logoutUser()">🚪 LOGOUT</button>
+        <a href="deposit.html"><button>💰 ISI DANA</button></a>
+    </div>
+
+    <div id="hasil">Hasil akan muncul di sini</div>
+    <div id="skor">Skor: 0</div>
+
+    <div class="info-panel">
+        <div id="saldoInfo">Saldo: Rp 0</div>
+    </div>
+
+    <!-- Animasi efek -->
+    <div class="coin-container"></div>
+    <div class="confetti-container"></div>
+
+    <!-- Suara -->
+    <audio id="spinSound" src="sounds/spin.mp3" preload="auto"></audio>
+    <audio id="jackpotSound" src="sounds/jakpot.m4a" preload="auto"></audio>
+    <audio id="failSound" src="sounds/fail.mp3" preload="auto"></audio>
+    <audio id="bgMusic" src="sounds/music.mp3" loop preload="auto"></audio>
+
+    <!-- Auth wajib dipanggil dulu -->
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        // Cek login
+        document.addEventListener("DOMContentLoaded", () => {
+            const user = localStorage.getItem("loggedInUser");
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            // Ambil saldo dari localStorage atau set default
+            let saldo = parseInt(localStorage.getItem("saldo")) || 50000;
+            localStorage.setItem("saldo", saldo);
+            document.getElementById("saldoInfo").innerText = "Saldo: Rp " + saldo.toLocaleString();
+
+            // Perbarui saldo setiap ada perubahan di localStorage (misalnya habis deposit)
+            window.addEventListener("storage", () => {
+                let saldoUpdate = parseInt(localStorage.getItem("saldo")) || 0;
+                document.getElementById("saldoInfo").innerText = "Saldo: Rp " + saldoUpdate.toLocaleString();
+            });
+        });
+    </script>
+</body>
+
+</html>
